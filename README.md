@@ -22,7 +22,7 @@ See [closed.md](docs/closed.md).
 
 ## Documents
 
-- [open.md](docs/open.md): those that it leaves open
+- [open.md](docs/open.md): the attack surfaces that the profile leaves open
 - [untested.md](docs/untested.md): what we did not test
 - [findings.md](docs/findings.md): what we learned about nono
 - [build.md](docs/build.md): our patches, and how to build and install nono
