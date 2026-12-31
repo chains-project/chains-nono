@@ -1,6 +1,13 @@
 # What was not tested
 
-- **`input-hid`, `tpm`, `kernel-log`**: the [probe](../evidence/probe.txt) calls them `unknown`: in the VM they could not be reached outside the sandbox either.
+Three surfaces, which the [probe](../evidence/probe.txt) calls `unknown`, because in the VM they could not be reached outside the sandbox either:
+
+- `input-hid`: raw HID devices, security keys included
+- `tpm`: the TPM
+- `kernel-log`: the kernel's messages
+
+And:
+
 - **What is not in the VM**: the probe tries only the files, sockets and devices that exist there. A camera, a phone and most password managers do not.
 - **`process-memory`**: closed for the witness process of the probe only. Ubuntu also refuses it to most programs by itself.
 - **`utime` and `setxattr`** on the directories mounted read only: the probe tries `chmod`.

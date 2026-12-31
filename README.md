@@ -1,8 +1,8 @@
 # chains-nono
 
-Run a coding agent (Claude Code, Codex, or any command) in a [nono](https://github.com/nolabs-ai/nono) sandbox that closes much more than nono's default
-profile: 26 of 59 attack surfaces are open with the default profile, 8 with this one
-([measured](https://github.com/chains-project/sandbox-tech-comparison)). Linux only.
+Run a coding agent (Claude Code, Codex, or any command) in a [nono](https://github.com/nolabs-ai/nono):
+- default Nono profile: [26 attack surfaces](docs/nono-default-open.md) open
+- chains-nono: [48 attack surfaces](docs/closed.md) closed
 
 ```bash
 cd my-project
@@ -28,4 +28,3 @@ See [closed.md](docs/closed.md).
 - [build.md](docs/build.md): our patches, and how to build and install nono
 - [evidence/](evidence/): raw outputs of [probes/](probes/) and of the probe of sandbox-tech-comparison
 
-`probe.py --open docs/open.md -- chains-nono.py --` fails when a surface that these documents do not name as open is open.
