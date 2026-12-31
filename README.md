@@ -18,14 +18,10 @@ First, [build and install the patched nono](docs/build.md).
 
 ## What a session cannot do any more
 
-- use your ssh keys, GPG keys or GitHub login: commit inside, sign and push outside
-- listen on a port, or connect to a server on `localhost`
-- use Docker, tmux, a browser, or anything else that needs D-Bus or a window
-- change its own settings, hooks, skills or plugins
+See [closed.md](docs/closed.md).
 
 ## Documents
 
-- [closed.md](docs/closed.md): the attack surfaces that the profile closes
 - [open.md](docs/open.md): those that it leaves open
 - [untested.md](docs/untested.md): what we did not test
 - [findings.md](docs/findings.md): what we learned about nono
