@@ -13,4 +13,4 @@ It prevents accidents; it does not contain a hostile session. The first eight ar
 - `userfaultfd`: the same
 
 The project itself is another way out: a session writes its scripts, tests and build files, which act when you run them outside.
-For git, see [findings.md](findings.md#git-settings-run-programs-outside).
+For git, see [findings.md](findings.md#git-settings-written-in-a-session-run-programs-outside).

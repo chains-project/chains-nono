@@ -1,0 +1,11 @@
+# network.deny_loopback with and without a rule on hosts; net.py tries two direct connections; nono 0.84.0 with five patches; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+### with a rule on hosts, as chains-nono.py writes it
+{"deny_loopback": true, "deny_domain": ["169.254.169.254"]}
+proxy set: True
+127.0.0.1 refused: Permission denied
+1.1.1.1 refused: Permission denied
+### the same profile, without that rule
+{"deny_loopback": true}
+proxy set: False
+127.0.0.1 connected directly
+1.1.1.1 connected directly

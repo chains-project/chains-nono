@@ -1,0 +1,22 @@
+# probes/terminals-race.py; nono 0.84.0 as released, and chains-nono.py; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+Linux 7.0.0-48-generic, dev.tty.legacy_tiocsti=0
+
+$ terminals-race.py 
+the wrapped command: ready
+read by cat: 99 of 200 lines
+read by the wrapped command: 101 of 200 lines
+
+$ terminals-race.py nono run --silent --allow /home/user/workspace/f --read /home/user/workspace/chains-nono --no-rollback --
+the wrapped command: ready
+read by cat: 92 of 200 lines
+read by the wrapped command: 108 of 200 lines
+
+$ terminals-race.py nono run --silent --profile default --allow /home/user/workspace/f --read /home/user/workspace/chains-nono --no-rollback --
+the wrapped command: ready
+read by cat: 96 of 200 lines
+read by the wrapped command: 104 of 200 lines
+
+$ terminals-race.py /home/user/workspace/chains-nono/chains-nono.py --read /home/user/workspace/chains-nono --
+the wrapped command: cannot open the terminal: No such file or directory
+read by cat: 200 of 200 lines
+read by the wrapped command: 0 of 200 lines

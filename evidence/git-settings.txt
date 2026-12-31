@@ -1,0 +1,4 @@
+# settings written in a session of chains-nono.py, then git outside; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+core.fsmonitor, then `git status` outside: the session's program ran outside
+filter.clean, then `git diff` outside: the session's program ran outside
+post-checkout, then `git checkout -q -b new` outside: the session's program ran outside

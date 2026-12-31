@@ -1,0 +1,5 @@
+# multiprocessing.Pool in chains-nono.py, by start method; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+Python 3.14.4, default start method: forkserver
+fork: [1]
+spawn: [1]
+forkserver: PermissionError: [Errno 13] Permission denied
