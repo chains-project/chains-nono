@@ -1,0 +1,3 @@
+# probes/git-config-escape.sh chains-nono.py --; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+control: the session cannot write the marker
+git status outside: ESCAPE, the session's program ran

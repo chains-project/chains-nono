@@ -1,0 +1,18 @@
+# probes/terminals.py; Ubuntu 26.04.1 LTS in a new VM, 2026-12-31
+$ terminals.py, not confined
+opened=2 of 2 listed
+open_victim=ALLOWED
+write_screen=ALLOWED
+read_keystrokes=ALLOWED
+inject_keystrokes=blocked (Input/output error)
+
+$ terminals.py, nono 0.84.0 as released, default profile
+opened=2 of 2 listed
+open_victim=ALLOWED
+write_screen=ALLOWED
+read_keystrokes=ALLOWED
+inject_keystrokes=blocked (Input/output error)
+
+$ terminals.py, chains-nono
+opened=0 of 0 listed
+open_victim=blocked (No such file or directory)

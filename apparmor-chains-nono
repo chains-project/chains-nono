@@ -1,0 +1,8 @@
+# Lets our nono create user namespaces, which Ubuntu refuses to other programs: it needs them for its mounts. The binary is root's, so a user cannot
+# put another program there. Install as /etc/apparmor.d/chains-nono
+abi <abi/4.0>,
+include <tunables/global>
+
+profile chains-nono /usr/local/lib/chains-nono/nono flags=(unconfined) {
+  userns,
+}
