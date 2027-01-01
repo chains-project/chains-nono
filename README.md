@@ -20,6 +20,18 @@ First, [build and install the patched nono](docs/build.md).
 
 See [closed.md](docs/closed.md).
 
+## Keep the audit records, in less space
+
+nono keeps a record of each command that it confines, as five small files that it never removes. [`nono-audit.py`](nono-audit.py) packs the finished ones into one
+compressed archive per day, and nono still lists, shows and verifies them through it:
+
+```bash
+nono-audit.py pack          # run it every day; a file is removed only once its packed copy is compared and verified
+nono-audit.py list --today  # as nono audit list, show and verify, packed records included
+```
+
+Why, and what it saves: [findings.md](docs/findings.md#the-audit-records-fill-the-disk).
+
 ## Documents
 
 - [open.md](docs/open.md): the attack surfaces that the profile leaves open

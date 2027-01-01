@@ -1,0 +1,6 @@
+nono 0.84.0
+1 records: 27 ms (median of 5)
+25000 records: 50 ms (median of 5)
+100000 records: 112 ms (median of 5)
+250000 records: 247 ms (median of 5)
+1000000 records: 940 ms (median of 5)

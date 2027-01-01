@@ -84,3 +84,34 @@ It matters for hooks. Claude Code treats exit 126 as a non-blocking error: a hoo
 
 The program inside the snap did run when started directly, with `--read /snap`: `/snap/firefox/current/usr/lib/firefox/geckodriver`. It then lacks the environment that snapd sets, and
 snapd's own confinement. Not tested: snaps with a window or a service.
+
+## The audit records fill the disk
+
+Measured on 2027-01-01 on a machine where agents run about 3000 confined commands a day, with nono 0.84.0 and a profile with `command_policies`.
+
+nono writes a directory with four files for each command, and a fifth file in `sessions/`. A day of 3265 records took 257 MiB in a home encrypted with eCryptfs,
+and 125 MiB on tmpfs:
+
+- Most files are far smaller than the 4 KiB block that each takes at least: `platform-audit-origin.json` holds `null`.
+- Each line of `audit-events.ndjson` holds the event twice, as an object and as the exact text that was hashed. An event of a command policy also lists the
+  whole environment.
+- With a proxy, each session also leaves an empty directory `sessions/intercept-PID-NANOS`.
+
+nono 0.84.0 can only delete records (`nono audit cleanup`). [`nono-audit.py`](../nono-audit.py) packs them instead: that day then takes 4 MiB. The files come back byte for byte, which the
+hashes need: `verify` recomputes them from the text of the events, and compares `session.json` with the ledger.
+
+What it does not do: nono itself sees only what is not packed, so use `nono-audit.py list`, `show` and `verify`, or `restore` for another command. Its
+[tests](../tests/test_nono_audit.py) run a real nono, on Linux. Not tested: signed records, records of a nono enrolled in its platform (they stay unpacked until delivered), and sessions with rollback.
+
+## Each record makes the next command slower
+
+Before it adds a line to `audit/ledger.ndjson`, nono reads and parses the whole ledger, under a lock that all sessions share. Nothing shortens the ledger, neither
+`nono audit cleanup` nor our packing. On a machine with little else to do ([output](../evidence/ledger-cost.txt), [probe](../probes/ledger-cost.sh)):
+
+- 1 record: 27 ms (median of 5)
+- 25000 records: 50 ms (median of 5)
+- 100000 records: 112 ms (median of 5)
+- 250000 records: 247 ms (median of 5)
+- 1000000 records: 940 ms (median of 5)
+
+With 3500 commands a day, that is about 1.2 s for each command after a year. The last line of the ledger would be enough to add the next one; `nono audit verify` checks the chain. Not reported upstream yet.
