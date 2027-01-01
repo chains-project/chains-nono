@@ -9,7 +9,8 @@ released nono refuses this profile, because it does not know these options:
   terminals of others by default
 - `linux.isolate.shm`: a `/dev/shm` of its own, so that Python's `multiprocessing` works. Offered in [#1017](https://github.com/nolabs-ai/nono/issues/1017)
 - `network.deny_loopback`: nono's proxy refuses to connect a session to the servers of your machine. Not proposed yet
-- `command_policies.executable_trees`: not used by this profile. [#2499](https://github.com/nolabs-ai/nono/issues/2499)
+- `command_policies.executable_trees`: [programs updated during a session](findings.md#with-command_policies-an-update-breaks-programs-in-open-sessions) still run. Not used by
+  this profile, which does not need it. Asked for in [#2499](https://github.com/nolabs-ai/nono/issues/2499)
 
 Build it with Rust 1.95 or later, and install it where only root writes, because AppArmor gives this path the right to create user namespaces:
 
@@ -20,3 +21,6 @@ sudo install -D -o root -m 755 target/release/nono /usr/local/lib/chains-nono/no
 sudo install -m 644 ../chains-nono/apparmor-chains-nono /etc/apparmor.d/chains-nono
 sudo apparmor_parser -r /etc/apparmor.d/chains-nono
 ```
+
+To change the patches, test with `cargo test --locked -p nono-cli`, outside any sandbox. Where user namespaces are not available, the runtime tests of `linux.isolate` skip and
+still say `ok`: run them in a privileged container there. The full build directory takes 8 GB.

@@ -1,0 +1,13 @@
+# The snap geckodriver under nono 0.84.0 as released, default profile; Ubuntu 24.04.5 LTS, 2027-01-01
+### not confined: /snap/bin/geckodriver --version
+geckodriver 0.37.1 ( 2026-11-24)
+### nono run --silent --allow-cwd --no-rollback -- /snap/bin/geckodriver --version
+exit 46 after 13 s
+tool_linux.go:84: cannot open snapd info file "/snap/snapd/current/usr/lib/snapd/info": open /snap/snapd/current/usr/lib/snapd/info: permission denied
+system_key.go:147: cannot determine nfs usage in generateSystemKey: cannot parse /etc/fstab: open /etc/fstab: permission denied
+internal error, please report: running "firefox.geckodriver" failed: timeout waiting for snap system profiles to get updated
+### the same with --read /snap --read /etc --read /var/lib/snapd
+exit 1 after 2 s
+aa_is_enabled() failed unexpectedly (Permission denied): Permission denied
+### nono run ... --read /snap -- /snap/firefox/current/usr/lib/firefox/geckodriver --version
+geckodriver 0.37.1 ( 2026-11-24)

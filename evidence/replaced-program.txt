@@ -1,0 +1,29 @@
+# probes/replaced-program.sh; Ubuntu 24.04.5 LTS, Linux 7.0, 2027-01-01
+### nono 0.84.0 as released, a profile with command_policies
+version 1
+before the update: exit 0
+/bin/sh: 4: tool: Permission denied
+after the update: exit 126
+/bin/sh: 5: added: Permission denied
+program added: exit 126
+### nono 0.84.0 with five patches, the same profile
+version 1
+before the update: exit 0
+/bin/sh: 4: tool: Permission denied
+after the update: exit 126
+/bin/sh: 5: added: Permission denied
+program added: exit 126
+### the same, with the directory in executable_trees (argument `trees`)
+version 1
+before the update: exit 0
+version 2
+after the update: exit 0
+added
+program added: exit 0
+### the same steps by hand with chains-nono.py --read DIR/bin, whose profile has no command_policies; the added program is a copy of version 2
+version 1
+before: exit 0
+version 2
+after: exit 0
+version 2
+added: exit 0

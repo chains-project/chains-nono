@@ -1,6 +1,6 @@
 # Findings about nono
 
-Measured on 2026-12-31 on Ubuntu 26.04, Linux 7.0, x86-64. "Default profile" is what nono 0.84.0, as released, uses when no profile is named; `--profile default`
+Measured on 2026-12-31 on Ubuntu 26.04, Linux 7.0, x86-64, unless a section says otherwise. "Default profile" is what nono 0.84.0, as released, uses when no profile is named; `--profile default`
 names the same one.
 
 ## The default profile grants the terminals of your other sessions
@@ -61,3 +61,26 @@ program in the three ways that we tried ([output](../evidence/git-settings.txt))
 
 Python 3.14 starts them with `forkserver` on Linux, which listens on a Unix socket. This profile closes that: `PermissionError`. `fork` and `spawn` work
 ([output](../evidence/process-pool.txt)): `multiprocessing.set_start_method("spawn")`.
+
+## With `command_policies`, an update breaks programs in open sessions
+
+Measured on 2027-01-01 on Ubuntu 24.04 ([output](../evidence/replaced-program.txt), [probe](../probes/replaced-program.sh)). In a profile that has `command_policies`, a program of
+`$PATH` that is replaced outside during a session, by a package manager for example, can no longer be executed there: "Permission denied", exit 126. Neither can a program
+added later. **This profile has no `command_policies`**: there, the replaced and the added program ran.
+
+Why: a Landlock rule holds for an inode, and an update by `rename()` makes a new one. With `command_policies`, nono allows execution with one rule per file that `$PATH`
+and `executable_dirs` hold at the start, because Landlock cannot take one file out of an allowed directory.
+
+It matters for hooks. Claude Code treats exit 126 as a non-blocking error: a hook that guards tool calls is then off, with only a notice.
+
+- Our patch `command_policies.executable_trees` allows a directory as a whole: the replaced and the added program ran. nono refuses to start when others or the session can
+  write such a directory. It checks at the start only. Asked upstream: [#2499](https://github.com/nolabs-ai/nono/issues/2499).
+- Without the patch, restart the session, or start a script through its interpreter (`python3 SCRIPT`): it is then only read. That lasts until the interpreter itself is updated.
+
+## Snaps do not start
+
+`/snap/bin/NAME` failed under the default profile after 13 s: "timeout waiting for snap system profiles to get updated". With snapd's files readable, it failed after 2 s with another error
+([output](../evidence/snap.txt), one snap). We expect no grant to fix it: `snap-confine` is setuid root, and Landlock without privileges needs `no_new_privs`, which turns setuid off.
+
+The program inside the snap did run when started directly, with `--read /snap`: `/snap/firefox/current/usr/lib/firefox/geckodriver`. It then lacks the environment that snapd sets, and
+snapd's own confinement. Not tested: snaps with a window or a service.
